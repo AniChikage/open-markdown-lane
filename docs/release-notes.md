@@ -1,12 +1,12 @@
-Open Markdown Lane 0.26.3 fixes clipped file-sidebar menus reported in [#19](https://github.com/AniChikage/open-markdown-lane/issues/19).
+Open Markdown Lane 0.26.4 refreshes the application icon and workspace chrome ([#21](https://github.com/AniChikage/open-markdown-lane/issues/21)) and fixes Linux AppImage double-click startup on restricted user-namespace distributions ([#22](https://github.com/AniChikage/open-markdown-lane/issues/22)).
 
 This is an independent, unofficial project, unaffiliated with Typora. If you can afford it, please [buy Typora](https://store.typora.io/) and support its official developers.
 
-## Fixes
+## Changes
 
-- File-tree right-click and folder “…” menus now open above the workspace, outside the frosted sidebar's clipping boundary. Menu items remain visible and clickable on Windows and Linux.
-- Position menus using their actual dimensions. In short windows, the complete menu can scroll within the viewport.
-- Keep sorting controls usable while the menu is open. Escape returns focus to the trigger; outside clicks, external scrolling and window resizing dismiss the menu.
+- Redesigned the app icon (`design/icon.svg`) with a vibrant sky-to-indigo squircle, bold rounded white **M**, and warm golden lane arrow for clear legibility across 16px–1024px and both light and dark frosted sidebars.
+- Replaced full-text `Open Markdown Lane` labels in tight workspace chrome: the no-folder sidebar header shows compact `Workspace` / `工作区`, the ribbon icon opens the About dialog on click, and the empty toolbar/document views display the compact brand mark.
+- Updated the Linux AppImage launcher (`AppRun`) to probe user-namespace sandbox support (`unshare -U -r -m true`) and non-`nosuid` SUID `chrome-sandbox` before modifying `LD_LIBRARY_PATH`. Chromium sandboxing stays enabled whenever permitted (including Ubuntu 22.04 and Ubuntu 24.04 with an AppArmor profile), and automatically falls back to `--no-sandbox` on restricted hosts (such as default Ubuntu 24.04) so double-clicking launches cleanly. Set `OPEN_MARKDOWN_LANE_REQUIRE_SANDBOX=1` to refuse fallback.
 
 ## Downloads
 
@@ -18,8 +18,6 @@ The six installers and the control file are covered by `SHA256SUMS.txt`. macOS i
 
 ## Validation
 
-The regression checks actual pointer hit targets beyond the sidebar edge, file actions, persisted sort controls, compact windows, scrolling, Escape focus and light/dark themes. It runs against the Windows installation and both Linux packaged payloads. Existing editor, composition, undo/redo, plugin and recovery suites remain release gates. See [the verification record](https://github.com/AniChikage/open-markdown-lane/blob/main/docs/verification.md) for results and scope.
+Strict typechecks, production/demo builds, icon generation across macOS/Windows/Linux formats, and all 273 unit tests passed (including 8 new `AppRun` launcher tests covering working user namespaces, restricted fallback, paths with spaces, SUID/`nosuid` handling, and `OPEN_MARKDOWN_LANE_REQUIRE_SANDBOX=1`).
 
-Strict checks, the production build and all 265 unit tests passed. The sidebar regression passed against the Windows installation, Linux DEB and AppImage payloads, with compact-window and real pointer-hit checks. The macOS native editor passed 163 checks; installed save, shared-view undo/redo and restart recovery were verified with exact file bytes.
-
-[All eight release jobs passed](https://github.com/AniChikage/open-markdown-lane/actions/runs/44032746178), including Everything preview, actual Ubuntu 22.04/24.04 FUSE mounts and the public AppImage update from 0.26.2. All published installers and the update control file were downloaded and checksum-verified. The local Mac installation is updated; document and settings fingerprints and 34 pre-existing history files are unchanged. The superseded 0.26.2 Release and local installer copies were removed; source tags and history remain. Physical IME candidate windows and external models were not manually retested in this patch.
+Three-platform desktop release checks passed across macOS 15 native builds/WebKit, Windows 2025 installation + Everything preview, Linux DEB + AppImage payloads, and Ubuntu 22.04/24.04 real FUSE mounts — verifying both full Chromium sandboxing with an AppArmor profile and default double-click launch without an AppArmor profile on Ubuntu 24.04. See [the verification record](docs/verification.md) for full scope and limits.

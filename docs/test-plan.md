@@ -1,10 +1,18 @@
 # 现有功能测试清单
 
-当前迭代：**0.26.3**。下方既有矩阵最初审计于 0.22.0；实际执行结果按版本保存在[验收记录](verification.md)，不把历史覆盖自动当成本轮已通过。命名字面量正则替换问题已有修复和回归。
+当前迭代：**0.26.4**。下方既有矩阵最初审计于 0.22.0；实际执行结果按版本保存在[验收记录](verification.md)，不把历史覆盖自动当成本轮已通过。命名字面量正则替换问题已有修复和回归。
 
 日期：2026-11-03。清单覆盖 24 个模块、152 条功能用例，附共享命令表中的全部 128 个菜单命令。每条列出操作、期望和执行入口；这是可维护的测试设计与执行索引，登记不等于已通过，更不代表所有平台、插件、文件与输入法组合已穷尽。
 
 本机环境：macOS 26.5.2 / arm64、Node 26.7.0、Electron 44.7.2、实际 WKWebView；网页补测使用独立无头 Chrome 156、1280×900 和 400×850。Browser plugin not available，使用项目 Playwright 套件。Pandoc、LibreOffice 与 bundled pypdf 用于实际转换及 PDF 内容核验。桌面测试使用隔离资料，不发送用户文档或修改用户模型配置。
+
+## 0.26.4 品牌图标紧凑界面与 Linux AppImage 启动（Issue #21、#22）
+
+| 场景 | 验收要求 | 执行入口 |
+| --- | --- | --- |
+| 矢量图标与紧凑界面 | 明暗主题 16px–1024px 图标清晰；未打开文件夹时侧栏顶部显示 `工作区`／`Workspace`；点击左侧导航品牌图标打开“关于”；空文档与空白标题栏显示图标而非全称文字 | `test:branding`、`tests/localization-desktop.mts`、`scripts/icon.mts` |
+| Linux AppImage 沙箱探测与回退 | 正常 userns 与有效非 `nosuid` SUID 保持沙箱；Ubuntu 24.04 默认受限时自动回退 `--no-sandbox` 并不重复追加，兼容含空格路径；`OPEN_MARKDOWN_LANE_REQUIRE_SANDBOX=1` 拒绝回退 | `tests/linux-apprun.test.mts` |
+| Ubuntu 22.04／24.04 真实 FUSE | 带应用级 AppArmor 规则时保持完整沙箱（`NoNewPrivs: 1`、`Seccomp: 2`）；移除规则后默认不传参双击启动仍正常挂载、编辑保存与卸载 | `tests/linux-appimage-fuse.mts`、`release.yml` `linux-fuse` |
 
 ## 0.26.3 文件侧栏菜单裁剪（Issue #19）
 

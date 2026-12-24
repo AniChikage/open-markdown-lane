@@ -1,3 +1,13 @@
+# 0.26.4 品牌图标与 Linux AppImage 启动（Issue #21、#22）
+
+重构唯一矢量图标 `design/icon.svg` 为晴蓝至靛蓝圆角底座、圆润白色 M 与暖金向上箭头，并移除未打开文件夹侧栏标题、空文档与空白标题栏中占位的全称文字 `Open Markdown Lane`（左侧图标点击打开“关于”弹窗）。Linux AppImage 启动器 `scripts/linux-AppRun.sh` 在写入 `LD_LIBRARY_PATH` 前以 `unshare -U -r -m true` 探测命名空间能力并核查非 `nosuid` 的 `0:4755` `chrome-sandbox`：允许命名空间时保持 Chromium 完整沙箱，受限环境自动回退 `--no-sandbox`（`OPEN_MARKDOWN_LANE_REQUIRE_SANDBOX=1` 可禁止回退），修复双击 AppImage 无法启动的问题。
+
+- 本机严格类型检查、生产构建、网页试玩构建、macOS/Windows/Linux 图标生成（`scripts/icon.mts`）及 273 项单元测试全部通过（含新增 8 项 `tests/linux-apprun.test.mts`）；Electron 桌面测试（`desktop`、`localization`、`branding`、`workspace`、`sidebar-menus`）与中英文明暗主题、空文档及“关于”弹窗截图均通过核验。
+- [主分支流水线 #190](https://github.com/AniChikage/open-markdown-lane/actions/runs/51574949736) 与 [密钥升级兼容 #12](https://github.com/AniChikage/open-markdown-lane/actions/runs/51574949738) 全绿通过（源码 `fc82755`）：含 macOS 原生应用与 WebKit 回归、Windows 安装与 Everything 预览、Linux DEB／AppImage 安装回归与 AppImageUpdate 差量验证。
+- Ubuntu 24.04 真实 FUSE 验收同时通过两条路径：加载应用级 AppArmor 规则时保持完整 Chromium 沙箱（`NoNewPrivs: 1`、`Seccomp: 2`）；移除规则后在 `kernel.apparmor_restrict_unprivileged_userns=1` 下不传任何参数直接启动 AppImage，自动回退并完成 FUSE 挂载、编辑保存、撤销重做与退出卸载。实体输入法候选窗与外部真实模型未在本轮重新人工验收。
+
+---
+
 # 0.26.3 文件侧栏菜单（Issue #19）
 
 报告环境为 Windows 11 x64／0.26.2。“…”和文件右键菜单原来位于磨砂侧栏内部：`backdrop-filter` 使 fixed 定位相对于侧栏，叠加 `overflow: hidden` 后裁掉越界部分；仅提高 z-index 无法解决。修复将弹层通过 React portal 挂到 body，按实际尺寸限制窗口边界，短窗口内部滚动；保留排序、文件操作与主题，增加外部滚动／缩放关闭和 Esc 焦点恢复。
