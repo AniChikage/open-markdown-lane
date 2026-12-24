@@ -39,9 +39,11 @@ To inspect a real mount, run `./Open-Markdown-Lane-0.26.3-x86_64.AppImage --appi
 
 ## Ubuntu's user namespace restriction
 
-Chromium also needs a working sandbox. Starting with 0.17.4, the launcher keeps sandboxing enabled instead of silently appending `--no-sandbox` when a namespace probe fails.
+Chromium uses unprivileged user namespaces for its sandbox on Linux. When user namespaces are available (such as Ubuntu 22.04, distributions without AppArmor userns restrictions, or Ubuntu 24.04 with an application-specific AppArmor profile), the AppImage launcher keeps Chromium's sandbox enabled.
 
-On Ubuntu 24.04 with restricted unprivileged user namespaces, an administrator may need to allow namespaces for the verified AppImage. The following example grants that permission only to the exact executable path in the profile; the system-wide restriction stays enabled. Only do this for an AppImage you trust, and update the path after moving or renaming it.
+On Ubuntu 24.04+ with default `kernel.apparmor_restrict_unprivileged_userns=1` and no application AppArmor profile, neither unprivileged user namespaces nor a root-owned SUID `chrome-sandbox` inside a FUSE mount can initialize. To allow double-clicking the AppImage from a file manager without requiring manual terminal flags, `AppRun` probes namespace capability (`unshare -U -r -m true`) and automatically launches with `--no-sandbox` only when sandboxing is unavailable (emitting a notice on stderr). Set `OPEN_MARKDOWN_LANE_REQUIRE_SANDBOX=1` if you want startup to refuse this fallback.
+
+For full Chromium sandboxing on Ubuntu 24.04+, install the DEB package or allow user namespaces for the verified AppImage with an application-specific AppArmor profile. The following example grants that permission only to the exact executable path in the profile; the system-wide restriction stays enabled. Only do this for an AppImage you trust, and update the path after moving or renaming it.
 
 Save this as `/etc/apparmor.d/open-markdown-lane-appimage`, replacing the example with your actual absolute AppImage path:
 
@@ -57,6 +59,6 @@ Load it with `sudo apparmor_parser -r /etc/apparmor.d/open-markdown-lane-appimag
 
 ## Acceptance scope
 
-The release checks run as an ordinary user in complete Ubuntu 22.04 and 24.04 x64 runner VMs. They verify `/dev/fuse`, an actual FUSE mount, normal AppImage startup from that mount, renderer `NoNewPrivs` and seccomp state, exact Markdown saves, undo/redo, and unmounting after exit. Ubuntu 24.04 uses the application-specific profile above while its global namespace restriction remains enabled. Tests never pass `--no-sandbox`.
+The release checks run as an ordinary user in complete Ubuntu 22.04 and 24.04 x64 runner VMs. They verify `/dev/fuse`, an actual FUSE mount, normal AppImage startup from that mount, renderer `NoNewPrivs` and seccomp state when user namespaces are permitted (Ubuntu 22.04 and Ubuntu 24.04 with the application-specific profile), default launch without an AppArmor profile on Ubuntu 24.04, exact Markdown saves, undo/redo, and unmounting after exit.
 
 This verifies the AppImage runtime and editor under a virtual display. It is not a fresh acceptance of every Linux desktop, display server, IME, or Kubuntu 26.04 configuration. Extracted-payload tests remain separate and are not counted as FUSE coverage.

@@ -315,6 +315,12 @@ jobs:
         if: always()
         run: |
           if [ -f "$RUNNER_TEMP/open-markdown-lane-appimage.apparmor" ]; then sudo apparmor_parser -R "$RUNNER_TEMP/open-markdown-lane-appimage.apparmor"; fi
+      - name: Exercise default Ubuntu 24.04 AppImage launch without AppArmor profile
+        run: |
+          test "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns)" = 1
+          xvfb-run -a node tests/linux-appimage-fuse.mts "$OPEN_MARKDOWN_LANE_APPIMAGE" --restricted-userns
+        env:
+          OPEN_MARKDOWN_LANE_QA_DIR: ${{ runner.temp }}/open-markdown-lane-real-fuse-qa
       - name: Save real FUSE acceptance evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

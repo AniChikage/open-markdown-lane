@@ -87,7 +87,7 @@ sudo apt install ./Open-Markdown-Lane-0.26.3-linux-x64.deb
 
 The desktop launcher and Markdown file association are included. Uninstalling with `sudo apt remove open-markdown-lane` retains your documents and recovery data.
 
-For other compatible distributions, make the AppImage executable and run it. Real FUSE mounting, editing and unmounting are tested on Ubuntu 22.04 and 24.04; Ubuntu 24.04 uses an explicit application-specific namespace profile. The launcher keeps Chromium sandboxing enabled. See the [AppImage prerequisites and verification scope](docs/linux-appimage.md).
+For other compatible distributions, make the AppImage executable and run or double-click it. Real FUSE mounting, editing and unmounting are tested on Ubuntu 22.04 and 24.04. The launcher keeps Chromium sandboxing enabled whenever user namespaces are permitted, and automatically falls back to `--no-sandbox` on restricted systems (such as default Ubuntu 24.04 without an AppArmor profile) so double-clicking launches directly. See the [AppImage prerequisites and verification scope](docs/linux-appimage.md).
 
 Additional document conversion on Windows/Linux requires [Pandoc](https://pandoc.org/installing.html). ODT imports with older Pandoc 2.x also require LibreOffice to retain equations and headers. Legacy DOC/RTF imports also require [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/), detected from its standard installation or PATH. Image copy, move, rename, download and Trash operations are available on all three platforms.
 

@@ -89,7 +89,7 @@ sudo apt install ./Open-Markdown-Lane-0.26.3-linux-x64.deb
 
 安装后可从桌面启动器打开，并关联 Markdown 文件。`sudo apt remove open-markdown-lane` 卸载保留文档和恢复数据。
 
-其他兼容发行版可将 AppImage 设为可执行后运行。Ubuntu 22.04、24.04 的真实 FUSE 挂载、编辑与卸载纳入发布验收；Ubuntu 24.04 使用明确的应用级用户命名空间规则，系统全局限制保持开启。启动器保留 Chromium 沙箱，不再静默关闭。依赖与验收边界见 [AppImage 指南](docs/linux-appimage.md)。
+其他兼容发行版可将 AppImage 设为可执行后直接运行或双击启动。Ubuntu 22.04、24.04 的真实 FUSE 挂载、编辑与卸载纳入发布验收；在允许用户命名空间的环境中启动器默认保持 Chromium 沙箱开启，在受限环境（如默认未配置 AppArmor 规则的 Ubuntu 24.04）会自动回退 `--no-sandbox` 以保证双击正常启动。依赖与验收边界见 [AppImage 指南](docs/linux-appimage.md)。
 
 Windows/Linux 的更多文档转换需安装 [Pandoc](https://pandoc.org/installing.html)；旧版 Pandoc 2.x 导入 ODT 也需 LibreOffice，以保留公式和表头；旧 DOC/RTF 导入还需安装 [LibreOffice](https://www.libreoffice.org/download/download-libreoffice/)，应用会从标准安装位置或 PATH 自动检测。三个平台均支持图片复制、移动、重命名、下载和废纸篓操作。
 
