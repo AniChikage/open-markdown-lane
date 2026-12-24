@@ -44,7 +44,16 @@ try {
  assert.equal(saved.theme,'dark'); assert.equal(saved.autosave,'false');
  assert.equal(JSON.parse(saved.preferences!).fontSize,20); assert.deepEqual(JSON.parse(saved['plugins-v1']!),{dark:{enabled:true,config:{DARK_DEFAULT:false}}});
  assert.equal(await readFile(file,'utf8'),'磁盘原文');
+ await expect(page.locator('.sidebar-switcher')).toHaveText('Workspace');
+ assert.ok(await page.locator('.ribbon-brand .ribbon-mark').evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0));
+ await page.locator('.ribbon-brand').click();
+ const about=page.getByRole('dialog',{name:'About Open Markdown Lane',exact:true});
+ await expect(about).toBeVisible();
+ assert.ok(await about.locator('.app-mark').evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0));
  const qa=process.env.OPEN_MARKDOWN_LANE_QA_DIR || root;await mkdir(qa,{recursive:true});
+ await page.screenshot({path:path.join(qa,'about-brand.png')});
+ await about.getByRole('button',{name:'Close About',exact:true}).click();
+ await expect(about).toHaveCount(0);
  await page.screenshot({path:path.join(qa,'upgrade-restored.png')});
  assert.deepEqual(errors,[]);
  console.log('PASS: old environment override, English preferences, theme, autosave, plugin preferences and dirty session survive the rename; disk bytes unchanged; new window title; no runtime errors');

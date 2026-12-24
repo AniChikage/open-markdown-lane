@@ -543,7 +543,14 @@ export default function App() {
         context={editor()?.context() || ""}
       />
       <nav className="workspace-ribbon" aria-label={t("工作区导航")}>
-        <img className="ribbon-mark" src={appIcon} alt="Open Markdown Lane" draggable={false} />
+        <button
+          className="icon-button ribbon-brand"
+          aria-label={t("关于 Open Markdown Lane")}
+          title="Open Markdown Lane"
+          onClick={() => setAbout(true)}
+        >
+          <img className="ribbon-mark" src={appIcon} alt="" draggable={false} />
+        </button>
         <button className="icon-button" aria-label={t("浏览文件树")} title={t("文件树")} aria-pressed={sidebar && tab === "tree"} onClick={() => { setTab("tree"); setSidebar(true); }}><ListTree size={18} /></button>
         <button className="icon-button" aria-label={t("搜索工作区")} title={t("搜索文件夹")} onClick={() => commands.current({ action: "global-search" })}><Search size={18} /></button>
         <button className="icon-button" aria-label={t("目录问答")} title={t("目录问答")} onClick={() => commands.current({ action: "knowledge" })}><BookOpen size={18} /></button>
@@ -588,7 +595,7 @@ export default function App() {
           <div className="empty-document">{t("正在恢复文档…")}</div>
         ) : !active ? (
           <div className="empty-document">
-            <h1>Open Markdown Lane</h1>
+            <img className="empty-brand-mark" src={appIcon} width={72} height={72} alt="Open Markdown Lane" draggable={false} />
             <p>{t("新建或打开 Markdown 文档。")}</p>
             <div>
               <button onClick={() => void session.create()}>

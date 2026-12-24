@@ -96,6 +96,12 @@ svg {
   font-weight: 600;
   color: #666;
 }
+.title-brand-mark {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 auto;
+}
 :root[data-appearance="dark"] .document-title {
   color: #bbb;
 }
@@ -576,6 +582,12 @@ svg {
   font-size: 29px;
   font-weight: 500;
   color: var(--ink);
+}
+.empty-brand-mark {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 12px;
 }
 .empty-document p {
   font-size: 13px;

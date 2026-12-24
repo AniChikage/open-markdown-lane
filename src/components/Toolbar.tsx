@@ -18,6 +18,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { commandGroups, commandKey, shortcutLabel } from "../commands";
 import { version } from "../../package.json";
+import appIcon from "../../design/icon.svg";
 interface Props {
   name: string;
   edited: boolean;
@@ -62,9 +63,15 @@ export function Toolbar(props: Props) {
   return (
     <>
       <header className="toolbar">
-        <span className="document-title" title={props.name}>
-          {props.name || "Open Markdown Lane"}
-          {props.edited && <span className="title-edited">{t("— 已编辑")}</span>}
+        <span className="document-title" title={props.name || "Open Markdown Lane"}>
+          {props.name ? (
+            <>
+              {props.name}
+              {props.edited && <span className="title-edited">{t("— 已编辑")}</span>}
+            </>
+          ) : (
+            <img className="title-brand-mark" src={appIcon} alt="Open Markdown Lane" draggable={false} />
+          )}
         </span>
       </header>
       <div className="quick-actions" aria-label={t("编辑操作")}>

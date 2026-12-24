@@ -18,7 +18,8 @@
 .workspace-ribbon .icon-button { width:32px; height:32px; position:relative; color:var(--chrome-text); }
 .workspace-ribbon .icon-button[aria-pressed=true] { color:var(--accent); background:var(--ui-active); }
 .workspace-ribbon .icon-button[aria-pressed=true]::before { content:""; position:absolute; left:-6px; height:16px; width:2px; border-radius:2px; background:var(--accent); }
-.ribbon-mark { width:25px; height:25px; margin:0 0 13px; border-radius:7px; }
+.workspace-ribbon .ribbon-brand { width:32px; height:32px; margin:0 0 11px; border-radius:8px; }
+.ribbon-mark { display:block; width:28px; height:28px; }
 .ribbon-spacer { flex:1; min-height:12px; }
 .quick-actions,.app-shell:not(.sidebar-hidden) .quick-actions { top:auto; bottom:12px; left:7px; flex-direction:column; gap:5px; }
 .quick-actions .icon-button { opacity:1; }

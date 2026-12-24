@@ -1,21 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
   <title id="title">Open Markdown Lane</title>
-  <desc id="desc">A custom ink-blue M on a porcelain-white tile.</desc>
+  <desc id="desc">A bold rounded white M and a warm golden upward lane arrow on a vibrant sky-to-indigo squircle.</desc>
   <defs>
-    <linearGradient id="paper" x1="0" y1="0" x2="0.75" y2="1">
+    <linearGradient id="tile-bg" x1="120" y1="84" x2="904" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1fc7ff"/>
+      <stop offset="0.48" stop-color="#3382ff"/>
+      <stop offset="1" stop-color="#5b53f5"/>
+    </linearGradient>
+    <radialGradient id="tile-glow" cx="28%" cy="18%" r="72%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark-white" x1="210" y1="300" x2="520" y2="736" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#edf1f5"/>
+      <stop offset="1" stop-color="#ebf4ff"/>
     </linearGradient>
-    <linearGradient id="ink" x1="0" y1="0" x2="0.25" y2="1">
-      <stop offset="0" stop-color="#35465e"/>
-      <stop offset="1" stop-color="#1d2a3e"/>
+    <linearGradient id="lane-gold" x1="732" y1="316" x2="732" y2="728" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe973"/>
+      <stop offset="0.52" stop-color="#ffc738"/>
+      <stop offset="1" stop-color="#ff9f24"/>
     </linearGradient>
-    <filter id="tile-shadow" x="-20%" y="-15%" width="140%" height="145%">
-      <feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#18324b" flood-opacity=".17"/>
+    <filter id="tile-shadow" x="-18%" y="-14%" width="136%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#1b347a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="glyph-shadow" x="-16%" y="-16%" width="132%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#16296b" flood-opacity="0.18"/>
     </filter>
   </defs>
-  <rect x="64" y="64" width="896" height="896" rx="207" fill="url(#paper)" filter="url(#tile-shadow)"/>
-  <rect x="65.5" y="65.5" width="893" height="893" rx="205.5" fill="none" stroke="#ffffff" stroke-width="3"/>
-  <path d="M252 300H392L512 555L632 300H772V331C744 336 730 349 730 380V670C730 701 744 714 776 718V750H578V718C610 714 626 701 626 670V414L522 649H494L374 414V657C374 691 392 711 430 718V750H248V718C280 711 294 691 294 657V380C294 349 280 336 252 331Z" fill="url(#ink)"/>
-  <path d="M632 300H772V322H642Z" fill="#6d8cae"/>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="url(#tile-bg)" filter="url(#tile-shadow)"/>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="url(#tile-glow)"/>
+  <rect x="66" y="66" width="892" height="892" rx="210" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="4"/>
+  <g filter="url(#glyph-shadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M228 692V344L374 550L520 344V692" stroke="url(#mark-white)" stroke-width="82"/>
+    <path d="M732 692V358" stroke="url(#lane-gold)" stroke-width="80"/>
+    <path d="M658 436L732 344L806 436" stroke="url(#lane-gold)" stroke-width="78"/>
+  </g>
 </svg>

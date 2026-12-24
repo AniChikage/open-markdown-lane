@@ -120,7 +120,7 @@ export function Sidebar(props: Props) {
           onClick={() => setSwitcher(!switcher)}
         >
           <FolderOpen size={16} aria-hidden="true" />
-          <span title={props.folder || "Open Markdown Lane"}>{props.folder?.split("/").at(-1) || "Open Markdown Lane"}</span>
+          <span title={props.folder || t("工作区")}>{props.folder?.split("/").at(-1) || t("工作区")}</span>
           <ChevronDown size={12} />
         </button>
         {switcher && (
