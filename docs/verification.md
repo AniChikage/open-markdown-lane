@@ -5,6 +5,8 @@
 - 本机严格类型检查、生产构建、网页试玩构建、macOS/Windows/Linux 图标生成（`scripts/icon.mts`）及 273 项单元测试全部通过（含新增 8 项 `tests/linux-apprun.test.mts`）；Electron 桌面测试（`desktop`、`localization`、`branding`、`workspace`、`sidebar-menus`）与中英文明暗主题、空文档及“关于”弹窗截图均通过核验。
 - [主分支流水线 #190](https://github.com/AniChikage/open-markdown-lane/actions/runs/51574949736) 与 [密钥升级兼容 #12](https://github.com/AniChikage/open-markdown-lane/actions/runs/51574949738) 全绿通过（源码 `fc82755`）：含 macOS 原生应用与 WebKit 回归、Windows 安装与 Everything 预览、Linux DEB／AppImage 安装回归与 AppImageUpdate 差量验证。
 - Ubuntu 24.04 真实 FUSE 验收同时通过两条路径：加载应用级 AppArmor 规则时保持完整 Chromium 沙箱（`NoNewPrivs: 1`、`Seccomp: 2`）；移除规则后在 `kernel.apparmor_restrict_unprivileged_userns=1` 下不传任何参数直接启动 AppImage，自动回退并完成 FUSE 挂载、编辑保存、撤销重做与退出卸载。实体输入法候选窗与外部真实模型未在本轮重新人工验收。
+- 2026-12-24 已正式发布 [v0.26.4](https://github.com/AniChikage/open-markdown-lane/releases/tag/v0.26.4)（`Latest`），发行源码 `15df2bf97bc7f1a04691a3a00d8dc42877642ed6`。[正式发版流水线 #192](https://github.com/AniChikage/open-markdown-lane/actions/runs/51600565100) 执行的七项全部通过：Windows 预览、三平台构建与安装回归、Ubuntu 24.04 真实 FUSE（含沙箱与无规则双击回退）、三平台发布（8 份资产与 `SHA256SUMS.txt`）以及公开稳定通道 AppImageUpdate（从 `v0.26.3` 差量更新到 `v0.26.4` 并校验 SHA-256 一致）；旧版 `v0.26.3` 保留未清理。
+- 本机 `~/Applications/Open Markdown Lane.app` 已从公开 `Open-Markdown-Lane-0.26.4-arm64.dmg`（SHA-256 `5f181028590105f353cfdcc8a5485c06d4631b6f25e0895e3bb9f962c8aed6fd`）原子升级至 `0.26.4`，保留原始 CI 严格签名验证通过；升级前后 `session.json`、`recent.json`、`recent-closed.json`、`background.json`、`ai-settings.json`（权限 `0600`）及 35 份既有历史文件字节指纹完全一致。
 
 ---
 
